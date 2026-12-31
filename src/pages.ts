@@ -68,10 +68,11 @@ export function pageAccueil({ jeudi, cloture, ouverte, familles, enPause }: Accu
 }
 
 type MaCommande = {
-  fam: Famille; jeudi: string; catalogue: Produit[]; lignes: Ligne[]; ouverte: boolean; enPause: boolean; enregistree: boolean;
+  fam: Famille; jeudi: string; catalogue: Produit[]; lignes: Ligne[]; cloture: string; ouverte: boolean;
+  enPause: boolean; enregistree: boolean;
 };
 
-export function pageFamille({ fam, jeudi, catalogue, lignes, ouverte, enPause, enregistree }: MaCommande): string {
+export function pageFamille({ fam, jeudi, catalogue, lignes, cloture, ouverte, enPause, enregistree }: MaCommande): string {
   const bloque = ouverte ? '' : ' disabled';
   const rangees = catalogue.map((produit) => {
     const quantite = lignes.find((ligne) => ligne.produit === produit.id)?.quantite ?? 0;
@@ -91,7 +92,9 @@ export function pageFamille({ fam, jeudi, catalogue, lignes, ouverte, enPause, e
     </dl>`;
   return page(`Famille ${fam.nom}`, `
     ${enregistree ? '<p class="note">Votre commande est enregistrée.</p>' : ''}
-    ${ouverte ? '' : '<p class="note">Les commandes sont closes pour cette semaine.</p>'}
+    <p class="note">${ouverte
+      ? `À modifier avant le mardi ${jourCourt(cloture)} à 20 h.`
+      : 'Les commandes sont closes pour cette semaine.'}</p>
     ${resume}
     <form method="post" action="/familles/${fam.id}/commande">
       <table>

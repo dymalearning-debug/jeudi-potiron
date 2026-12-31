@@ -51,6 +51,7 @@ function maCommande({ maintenant, id, parametres }: Demande): Reponse {
       jeudi,
       catalogue: lireCatalogue(),
       lignes: lignesDe(fam, jeudi),
+      cloture: clotureDe(jeudi),
       ouverte: estOuverte(jeudi, maintenant),
       enPause: estEnPause(fam, lundiDe(jeudi), lirePauses()),
       enregistree: parametres.has('enregistree'),
