@@ -135,7 +135,7 @@ export function pageSemaine({ familles, catalogue, commandes, total, nombre }: S
 }
 
 export function pageErreur(code: number): string {
-  const titre = code === 404 ? 'Page not found' : 'Something went wrong';
-  const detail = code === 404 ? 'This page does not exist.' : 'Please try again later.';
-  return page(titre, `<p>${detail}</p><p><a href="/">Back to home</a></p>`);
+  const titre = code === 404 ? 'Page introuvable' : 'Une erreur est survenue';
+  const detail = code === 404 ? "Cette page n'existe pas." : 'Veuillez réessayer plus tard.';
+  return page(titre, `<p>${detail}</p><p><a href="/">Retour à l’accueil</a></p>`);
 }
