@@ -59,6 +59,8 @@ export function pageAccueil({ jeudi, cloture, ouverte, familles, enPause }: Accu
       <div><dt>Clôture</dt><dd>${jourCourt(cloture)}, 20 h</dd></div>
       <div><dt>Commandes</dt><dd class="${ouverte ? 'ouvert' : 'clos'}">${ouverte ? 'ouvertes' : 'closes'}</dd></div>
     </dl>
+    <p>Le jeudi de 18 h 00 à 19 h 30, sous le préau de la maison des associations.</p>
+    <p>Un panier non retiré reste dû.</p>
     ${pauses}
     <form class="choix" action="/familles">
       <label for="id">Votre famille</label>
