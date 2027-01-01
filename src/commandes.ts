@@ -29,13 +29,16 @@ export function totalFamille(lignes: Ligne[]): number {
   return total;
 }
 
-/** Le total des produits de la semaine, en centimes, sans les familles en pause. */
-export function totalSemaine(commandes: Commande[], jeudi: string): number {
+function commandesHorsPause(commandes: Commande[], jeudi: string): Commande[] {
   const pauses = lirePauses();
   const lundi = lundiDe(jeudi);
+  return commandes.filter((commande) => !estEnPause({ id: commande.fam }, lundi, pauses));
+}
+
+/** Le total des produits de la semaine, en centimes, sans les familles en pause. */
+export function totalSemaine(commandes: Commande[], jeudi: string): number {
   let total = 0;
-  for (const commande of commandes) {
-    if (estEnPause({ id: commande.fam }, lundi, pauses)) continue;
+  for (const commande of commandesHorsPause(commandes, jeudi)) {
     total += totalFamille(commande.lignes);
   }
   return total;
@@ -43,11 +46,18 @@ export function totalSemaine(commandes: Commande[], jeudi: string): number {
 
 /** Le nombre de commandes à distribuer, sans les familles en pause. */
 export function nombreDeCommandes(commandes: Commande[], jeudi: string): number {
-  const pauses = lirePauses();
-  const lundi = lundiDe(jeudi);
-  return commandes.filter(
-    (commande) => commande.lignes.length > 0 && !estEnPause({ id: commande.fam }, lundi, pauses),
-  ).length;
+  return commandesHorsPause(commandes, jeudi).filter((commande) => commande.lignes.length > 0).length;
+}
+
+/** Les quantités à préparer par produit, sans les familles en pause. */
+export function quantitesParProduit(commandes: Commande[], jeudi: string): Map<string, number> {
+  const quantites = new Map<string, number>();
+  for (const { lignes } of commandesHorsPause(commandes, jeudi)) {
+    for (const { produit, quantite } of lignes) {
+      quantites.set(produit, (quantites.get(produit) ?? 0) + quantite);
+    }
+  }
+  return quantites;
 }
 
 export function enregistrerCommande(fam: Famille, jeudi: string, lignes: Ligne[]): void {
