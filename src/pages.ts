@@ -93,7 +93,7 @@ export function pageFamille({ fam, jeudi, catalogue, lignes, cloture, ouverte, e
   return page(`Famille ${fam.nom}`, `
     ${enregistree ? '<p class="note">Votre commande est enregistrée.</p>' : ''}
     <p class="note">${ouverte
-      ? `À modifier avant le mardi ${jourCourt(cloture)} à 20 h.`
+      ? `À modifier avant le ${echapper(libelleSemaine(cloture.slice(0, 10)))} à 20 h.`
       : 'Les commandes sont closes pour cette semaine.'}</p>
     ${resume}
     <form method="post" action="/familles/${fam.id}/commande">

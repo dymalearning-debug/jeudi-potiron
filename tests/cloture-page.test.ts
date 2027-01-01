@@ -15,7 +15,7 @@ function pageA(heure: string): string {
 
 test('avant la clôture, la page dit jusqu’à quand on peut modifier', () => {
   const page = pageA('2027-01-12T19:59');
-  assert.match(page, /À modifier avant le mardi 12\/01\/2027 à 20 h\./);
+  assert.match(page, /À modifier avant le mardi 12 janvier à 20 h\./);
   assert.doesNotMatch(page, /closes/);
 });
 
