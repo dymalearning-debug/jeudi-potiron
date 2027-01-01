@@ -55,6 +55,16 @@ npm run chiffres -- 2027-01-14
 
 Indiquer la date du jeudi au format `AAAA-MM-JJ`. La commande affiche le nombre de commandes, le total des produits hors participation et la quantité à préparer pour chaque produit. Les familles en pause ne sont pas comptées.
 
+## Résumer les changements de la semaine
+
+Avec GitHub Copilot CLI installé dans le `PATH` et connecté à votre compte :
+
+```sh
+npm run resume
+```
+
+La commande envoie à Copilot les titres des commits des sept derniers jours sur la branche courante et demande trois phrases en français, sans jargon, à lire à Tiphaine. Les outils de Copilot sont désactivés. Le seuil est fixé à 30 crédits ; la dernière réponse peut le dépasser avant que Copilot bloque tout nouvel appel.
+
 ## Tests et types
 
 Dans un autre terminal à la racine du projet, ou après avoir arrêté le serveur :
