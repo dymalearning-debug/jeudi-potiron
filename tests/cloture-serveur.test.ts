@@ -48,7 +48,7 @@ for (const heure of ['20:00', '20:40']) {
       method: 'POST', body: 'jus=2', redirect: 'manual',
     });
     assert.equal(reponse.status, 403);
-    assert.match(await reponse.text(), /Les commandes sont closes pour cette semaine\./);
+    assert.match(await reponse.text(), /La clôture est fixée au mardi à 20 h/);
     assert.equal(readFileSync(join(copie, 'commandes.json'), 'utf8'), avant);
   });
 }
@@ -69,7 +69,7 @@ test('à 20 h 00, une pause et sa reprise sont refusées sans écriture', async 
   const avant = readFileSync(chemin, 'utf8');
   let reponse = await fetch(`${origine}/familles/1/pause`, { method: 'POST', redirect: 'manual' });
   assert.equal(reponse.status, 403);
-  assert.match(await reponse.text(), /Les commandes sont closes pour cette semaine\./);
+  assert.match(await reponse.text(), /La clôture est fixée au mardi à 20 h/);
   assert.equal(readFileSync(chemin, 'utf8'), avant);
 
   maintenant = '2027-01-19T19:59';
@@ -79,7 +79,7 @@ test('à 20 h 00, une pause et sa reprise sont refusées sans écriture', async 
   maintenant = '2027-01-19T20:00';
   reponse = await fetch(`${origine}/familles/1/pause`, { method: 'POST', redirect: 'manual' });
   assert.equal(reponse.status, 403);
-  assert.match(await reponse.text(), /Les commandes sont closes pour cette semaine\./);
+  assert.match(await reponse.text(), /La clôture est fixée au mardi à 20 h/);
   assert.equal(readFileSync(chemin, 'utf8'), enPause);
 });
 

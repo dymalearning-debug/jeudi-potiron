@@ -141,7 +141,7 @@ export function pageSemaine({ familles, catalogue, commandes, total, nombre }: S
 
 export function pageErreur(code: number): string {
   const titre = code === 403 ? 'Commandes closes' : code === 404 ? 'Page introuvable' : 'Une erreur est survenue';
-  const detail = code === 403 ? 'Les commandes sont closes pour cette semaine.'
+  const detail = code === 403 ? 'La clôture est fixée au mardi à 20 h ; aucune modification n’est possible pour cette semaine.'
     : code === 404 ? "Cette page n'existe pas." : 'Veuillez réessayer plus tard.';
   return page(titre, `<p>${detail}</p><p><a href="/">Retour à l’accueil</a></p>`);
 }
