@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node src/serveur.ts",
+    "chiffres": "node scripts/chiffres.ts",
     "test": "node --test \"tests/*.test.ts\"",
     "types": "tsc --noEmit"
   },
