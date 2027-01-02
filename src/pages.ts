@@ -24,7 +24,7 @@ function jourCourt(jour: string): string {
 }
 
 function menu(): string {
-  return '<nav><a href="/">Accueil</a> <a href="/semaine">Tableau de la semaine</a> <a href="/emargement">Émargement</a></nav>';
+  return '<nav><a href="/">Accueil</a> <a href="/semaine">Tableau de la semaine</a> <a href="/emargement">Émargement</a> <a href="/producteurs">Producteurs</a></nav>';
 }
 
 function page(titre: string, contenu: string): string {
@@ -161,6 +161,25 @@ export function pageEmargement({ jeudi, familles, catalogue, commandes }: Emarge
       <thead><tr><th>Famille</th><th>Commande</th><th>Signature</th></tr></thead>
       <tbody>${rangees.join('')}</tbody>
     </table>`);
+}
+
+type Producteurs = { jeudi: string; catalogue: Produit[]; quantites: Map<string, Map<string, number>> };
+
+export function pageProducteurs({ jeudi, catalogue, quantites }: Producteurs): string {
+  const nomDe = new Map(catalogue.map((produit) => [produit.id, produit.nom]));
+  const sections = [...quantites].map(([producteur, produits]) => {
+    const rangees = [...produits].map(([id, quantite]) =>
+      `<tr><td>${echapper(nomDe.get(id) ?? id)}</td><td>${quantite}</td></tr>`,
+    );
+    return `<section>
+      <h2>${echapper(producteur)}</h2>
+      <table>
+        <thead><tr><th>Produit</th><th>Quantité</th></tr></thead>
+        <tbody>${rangees.join('')}</tbody>
+      </table>
+    </section>`;
+  });
+  return page(`Producteurs du ${libelleSemaine(jeudi)}`, sections.join(''));
 }
 
 export function pageErreur(code: number): string {

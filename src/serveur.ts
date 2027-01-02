@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { clotureDe, estEnPause, estOuverte, jeudiDe, lundiDe, maintenantAParis } from './calendrier.ts';
 import {
-  basculerPause, commandesDeLaSemaine, commandesHorsPause, enregistrerCommande, lignesDe, nombreDeCommandes, totalSemaine,
+  basculerPause, commandesDeLaSemaine, commandesHorsPause, enregistrerCommande, lignesDe, nombreDeCommandes, quantitesParProducteur, totalSemaine,
 } from './commandes.ts';
 import { lireCatalogue, lireFamilles, lirePauses, nombreDeLectures, trouverFamille } from './depot.ts';
-import { pageAccueil, pageEmargement, pageErreur, pageFamille, pageSemaine } from './pages.ts';
+import { pageAccueil, pageEmargement, pageErreur, pageFamille, pageProducteurs, pageSemaine } from './pages.ts';
 
 type Demande = { maintenant: string; id: number; parametres: URLSearchParams };
 type Reponse = { code: number; corps?: string; type?: string; vers?: string };
@@ -23,6 +23,7 @@ const routes: [string, RegExp, (demande: Demande) => Reponse][] = [
   ['POST', /^\/familles\/(\d+)\/pause$/, envoyerPause],
   ['GET', /^\/semaine$/, semaine],
   ['GET', /^\/emargement$/, emargement],
+  ['GET', /^\/producteurs$/, producteurs],
   ['GET', /^\/style\.css$/, () => ({ code: 200, corps: FEUILLE_DE_STYLE, type: 'text/css' })],
 ];
 
@@ -117,6 +118,14 @@ function emargement({ maintenant }: Demande): Reponse {
       catalogue: lireCatalogue(),
       commandes: commandesHorsPause(commandesDeLaSemaine(jeudi), jeudi),
     }),
+  };
+}
+
+function producteurs({ maintenant }: Demande): Reponse {
+  const jeudi = jeudiDe(maintenant);
+  return {
+    code: 200,
+    corps: pageProducteurs({ jeudi, catalogue: lireCatalogue(), quantites: quantitesParProducteur(jeudi) }),
   };
 }
 
