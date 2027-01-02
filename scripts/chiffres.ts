@@ -1,4 +1,4 @@
-import { commandesDeLaSemaine, nombreDeCommandes, quantitesParProduit, totalSemaine } from '../src/commandes.ts';
+import { commandesDeLaSemaine, nombreDeCommandes, quantitesParProducteur, totalSemaine } from '../src/commandes.ts';
 import { lireCatalogue } from '../src/depot.ts';
 import { euros } from '../src/pages.ts';
 
@@ -11,9 +11,11 @@ if (!jeudi || autres.length || !/^\d{4}-\d{2}-\d{2}$/.test(jeudi)
 }
 
 const commandes = commandesDeLaSemaine(jeudi);
-const quantites = quantitesParProduit(commandes, jeudi);
+const quantites = quantitesParProducteur(jeudi, commandes);
 console.log(`Commandes : ${nombreDeCommandes(commandes, jeudi)}`);
 console.log(`Total des produits : ${euros(totalSemaine(commandes, jeudi))}`);
 for (const produit of lireCatalogue()) {
-  console.log(`${produit.nom} : ${quantites.get(produit.id) ?? 0}`);
+  const quantite = quantites.get(produit.producteur)?.get(produit.id);
+  if (quantite === undefined) throw new Error(`Quantité introuvable pour le produit ${produit.id}`);
+  console.log(`${produit.nom} : ${quantite}`);
 }
