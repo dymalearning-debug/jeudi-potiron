@@ -29,7 +29,7 @@ export function totalFamille(lignes: Ligne[]): number {
   return total;
 }
 
-function commandesHorsPause(commandes: Commande[], jeudi: string): Commande[] {
+export function commandesHorsPause(commandes: Commande[], jeudi: string): Commande[] {
   const pauses = lirePauses();
   const lundi = lundiDe(jeudi);
   return commandes.filter((commande) => !estEnPause({ id: commande.fam }, lundi, pauses));

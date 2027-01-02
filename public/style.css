@@ -65,3 +65,4 @@ button { margin-top: 1rem; background: var(--feuille); border-color: var(--feuil
 .choix button { margin-top: 0; }
 button.discret { margin-top: 0; background: transparent; color: var(--feuille); }
 button:disabled { background: #d9d3c7; border-color: #d9d3c7; color: #6d6558; cursor: not-allowed; }
+.signature { width: 12rem; }
