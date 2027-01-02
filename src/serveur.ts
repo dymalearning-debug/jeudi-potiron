@@ -62,12 +62,14 @@ function maCommande({ maintenant, id, parametres }: Demande): Reponse {
 function envoyerCommande({ maintenant, id, parametres }: Demande): Reponse {
   const fam = trouverFamille(id);
   if (!fam) return { code: 404 };
+  const jeudi = jeudiDe(maintenant);
+  if (!estOuverte(jeudi, maintenant)) return { code: 403 };
   const lignes = lireCatalogue().map((produit) => ({
     produit: produit.id,
     quantite: quantiteValide(parametres.get(produit.id)),
   }));
   if (lignes.some((ligne) => ligne.quantite === undefined)) return { code: 400 };
-  enregistrerCommande(fam, jeudiDe(maintenant), lignes as { produit: string; quantite: number }[]);
+  enregistrerCommande(fam, jeudi, lignes as { produit: string; quantite: number }[]);
   return { code: 303, vers: `/familles/${id}?enregistree` };
 }
 
@@ -83,7 +85,9 @@ function quantiteValide(saisie: string | null): number | undefined {
 function envoyerPause({ maintenant, id }: Demande): Reponse {
   const fam = trouverFamille(id);
   if (!fam) return { code: 404 };
-  basculerPause(fam, jeudiDe(maintenant));
+  const jeudi = jeudiDe(maintenant);
+  if (!estOuverte(jeudi, maintenant)) return { code: 403 };
+  basculerPause(fam, jeudi);
   return { code: 303, vers: `/familles/${id}` };
 }
 
@@ -108,13 +112,13 @@ async function lireFormulaire(requete: IncomingMessage): Promise<URLSearchParams
   return new URLSearchParams(corps);
 }
 
-async function repondre(requete: IncomingMessage, maintenant: string): Promise<Reponse> {
+async function repondre(requete: IncomingMessage, horloge: () => string): Promise<Reponse> {
   const adresse = new URL(requete.url ?? '/', 'http://localhost');
   for (const [methode, chemin, traiter] of routes) {
     const trouve = chemin.exec(adresse.pathname);
     if (!trouve || methode !== requete.method) continue;
     const parametres = methode === 'POST' ? await lireFormulaire(requete) : adresse.searchParams;
-    return traiter({ maintenant, id: Number(trouve[1]), parametres });
+    return traiter({ maintenant: horloge(), id: Number(trouve[1]), parametres });
   }
   return { code: 404 };
 }
@@ -125,7 +129,7 @@ export function creerServeur(horloge: () => string = maintenantAParis): Server {
     const lectures = nombreDeLectures();
     let resultat: Reponse;
     try {
-      resultat = await repondre(requete, horloge());
+      resultat = await repondre(requete, horloge);
     } catch (erreur) {
       console.error(erreur);
       resultat = { code: 500 };
