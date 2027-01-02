@@ -147,9 +147,9 @@ export function pageEmargement({ jeudi, familles, catalogue, commandes }: Emarge
     const fam = familles.find((f) => f.id === commande.fam);
     const detail = commande.lignes.map((ligne) => `${ligne.quantite} × ${nomDe.get(ligne.produit)}`);
     return `<tr>
-        <td>${fam?.nom}</td>
-        <td>${fam?.telephone}</td>
-        <td>${detail.join(' · ')}</td>
+        <td>${echapper(fam?.nom ?? '')}</td>
+        <td>${echapper(fam?.telephone ?? '')}</td>
+        <td>${echapper(detail.join(' · '))}</td>
         <td class="signature"></td>
       </tr>`;
   });
