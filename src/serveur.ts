@@ -4,6 +4,7 @@ import type { IncomingMessage, Server } from 'node:http';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { clotureDe, estEnPause, estOuverte, jeudiDe, lundiDe, maintenantAParis } from './calendrier.ts';
+import { texteProducteur } from './texte-producteurs.ts';
 import {
   basculerPause, commandesDeLaSemaine, commandesHorsPause, enregistrerCommande, lignesDe, nombreDeCommandes, totalSemaine,
 } from './commandes.ts';
@@ -17,6 +18,7 @@ const FEUILLE_DE_STYLE = readFileSync(join(import.meta.dirname, '..', 'public', 
 
 const routes: [string, RegExp, (demande: Demande) => Reponse][] = [
   ['GET', /^\/$/, accueil],
+  ['GET', /^\/producteurs\/texte$/, textesProducteurs],
   ['GET', /^\/familles$/, choisirFamille],
   ['GET', /^\/familles\/(\d+)$/, maCommande],
   ['POST', /^\/familles\/(\d+)\/commande$/, envoyerCommande],
@@ -35,6 +37,12 @@ function accueil({ maintenant }: Demande): Reponse {
     code: 200,
     corps: pageAccueil({ jeudi, cloture: clotureDe(jeudi), ouverte: estOuverte(jeudi, maintenant), familles, enPause }),
   };
+}
+
+function textesProducteurs({ maintenant }: Demande): Reponse {
+  const jeudi = jeudiDe(maintenant);
+  const textes = ['Étienne', 'Mathilde'].map((producteur) => texteProducteur(producteur, jeudi));
+  return { code: 200, corps: textes.join('\n\n'), type: 'text/plain' };
 }
 
 function choisirFamille({ parametres }: Demande): Reponse {
