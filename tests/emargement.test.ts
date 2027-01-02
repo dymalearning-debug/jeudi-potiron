@@ -14,6 +14,29 @@ test('la feuille porte la date, la famille et sa commande', () => {
   assert.match(html, /Émargement du 21\/01\/2027/);
   assert.match(html, /Nguyen/);
   assert.match(html, /3 × Jus de pomme, 1 L/);
+  assert.match(html, /<th>Famille<\/th><th>Commande<\/th><th>Signature<\/th>/);
+  assert.doesNotMatch(html, /Téléphone|01 99 00 00 00/);
+});
+
+test('la feuille classe les familles par nom comme le tableau de la semaine', () => {
+  const html = pageEmargement({
+    jeudi: '2027-01-21',
+    familles: [
+      { id: 1, nom: 'Zulu', telephone: '', habituelle: [] },
+      { id: 2, nom: 'Émile', telephone: '', habituelle: [] },
+      { id: 3, nom: 'Benoît', telephone: '', habituelle: [] },
+    ],
+    catalogue: [],
+    commandes: [
+      { fam: 1, jeudi: '2027-01-21', lignes: [] },
+      { fam: 2, jeudi: '2027-01-21', lignes: [] },
+      { fam: 3, jeudi: '2027-01-21', lignes: [] },
+    ],
+  });
+
+  assert.deepEqual([...html.matchAll(/<tr>\s*<td>([^<]+)<\/td>/g)].map((ligne) => ligne[1]), [
+    'Benoît', 'Émile', 'Zulu',
+  ]);
 });
 
 for (const cas of [
