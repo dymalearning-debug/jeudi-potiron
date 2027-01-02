@@ -8,7 +8,7 @@ import {
   basculerPause, commandesDeLaSemaine, commandesHorsPause, enregistrerCommande, lignesDe, nombreDeCommandes, quantitesParProducteur, totalSemaine,
 } from './commandes.ts';
 import { lireCatalogue, lireFamilles, lirePauses, nombreDeLectures, trouverFamille } from './depot.ts';
-import { pageAccueil, pageEmargement, pageErreur, pageFamille, pageProducteurs, pageSemaine } from './pages.ts';
+import { pageAccueil, pageAide, pageEmargement, pageErreur, pageFamille, pageProducteurs, pageSemaine } from './pages.ts';
 
 type Demande = { maintenant: string; id: number; parametres: URLSearchParams };
 type Reponse = { code: number; corps?: string; type?: string; vers?: string };
@@ -24,6 +24,7 @@ const routes: [string, RegExp, (demande: Demande) => Reponse][] = [
   ['GET', /^\/semaine$/, semaine],
   ['GET', /^\/emargement$/, emargement],
   ['GET', /^\/producteurs$/, producteurs],
+  ['GET', /^\/aide$/, () => ({ code: 200, corps: pageAide() })],
   ['GET', /^\/style\.css$/, () => ({ code: 200, corps: FEUILLE_DE_STYLE, type: 'text/css' })],
 ];
 
