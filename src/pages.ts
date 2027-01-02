@@ -24,7 +24,7 @@ function jourCourt(jour: string): string {
 }
 
 function menu(): string {
-  return '<nav><a href="/">Accueil</a> <a href="/semaine">Tableau de la semaine</a></nav>';
+  return '<nav><a href="/">Accueil</a> <a href="/semaine">Tableau de la semaine</a> <a href="/emargement">Émargement</a></nav>';
 }
 
 function page(titre: string, contenu: string): string {
@@ -135,6 +135,27 @@ export function pageSemaine({ familles, catalogue, commandes, total, nombre }: S
     </dl>
     <table>
       <thead><tr><th class="numero">N°</th><th>Famille</th><th>Commande</th><th class="montant">Produits</th></tr></thead>
+      <tbody>${rangees.join('')}</tbody>
+    </table>`);
+}
+
+type Emargement = { jeudi: string; familles: Famille[]; catalogue: Produit[]; commandes: Commande[] };
+
+export function pageEmargement({ jeudi, familles, catalogue, commandes }: Emargement): string {
+  const nomDe = new Map(catalogue.map((produit) => [produit.id, produit.nom]));
+  const rangees = commandes.map((commande) => {
+    const fam = familles.find((f) => f.id === commande.fam);
+    const detail = commande.lignes.map((ligne) => `${ligne.quantite} × ${nomDe.get(ligne.produit)}`);
+    return `<tr>
+        <td>${fam?.nom}</td>
+        <td>${fam?.telephone}</td>
+        <td>${detail.join(' · ')}</td>
+        <td class="signature"></td>
+      </tr>`;
+  });
+  return page(`Émargement du ${jourCourt(jeudi)}`, `
+    <table>
+      <thead><tr><th>Famille</th><th>Téléphone</th><th>Commande</th><th>Signature</th></tr></thead>
       <tbody>${rangees.join('')}</tbody>
     </table>`);
 }
