@@ -53,6 +53,17 @@ for (const heure of ['20:00', '20:40']) {
   });
 }
 
+test('une quantité invalide après la clôture est refusée sans écriture', async (t) => {
+  const { origine, copie } = await preparer(t, () => '2027-01-19T20:00');
+  const avant = readFileSync(join(copie, 'commandes.json'), 'utf8');
+  const reponse = await fetch(`${origine}/familles/1/commande`, {
+    method: 'POST', body: 'panier=-3', redirect: 'manual',
+  });
+  assert.equal(reponse.status, 403);
+  assert.match(await reponse.text(), /La clôture est fixée au mardi à 20 h/);
+  assert.equal(readFileSync(join(copie, 'commandes.json'), 'utf8'), avant);
+});
+
 test('une pause envoyée à 19 h 59 est enregistrée', async (t) => {
   const { origine } = await preparer(t, () => '2027-01-19T19:59');
   const reponse = await fetch(`${origine}/familles/1/pause`, { method: 'POST', redirect: 'manual' });
