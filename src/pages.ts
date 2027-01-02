@@ -81,7 +81,7 @@ export function pageFamille({ fam, jeudi, catalogue, lignes, cloture, ouverte, e
     return `<tr>
         <td><label for="${produit.id}">${echapper(produit.nom)}</label></td>
         <td class="montant">${euros(produit.prix)}</td>
-        <td><input type="number" id="${produit.id}" name="${produit.id}" value="${quantite}"${bloque}></td>
+        <td><input type="number" id="${produit.id}" name="${produit.id}" min="0" max="20" step="1" value="${quantite}"${bloque}></td>
       </tr>`;
   });
   const total = totalFamille(lignes);
@@ -140,7 +140,9 @@ export function pageSemaine({ familles, catalogue, commandes, total, nombre }: S
 }
 
 export function pageErreur(code: number): string {
-  const titre = code === 404 ? 'Page introuvable' : 'Une erreur est survenue';
-  const detail = code === 404 ? "Cette page n'existe pas." : 'Veuillez réessayer plus tard.';
+  const titre = code === 404 ? 'Page introuvable' : code === 400 ? 'Demande refusée' : 'Une erreur est survenue';
+  const detail = code === 404 ? "Cette page n'existe pas."
+    : code === 400 ? 'Chaque quantité doit être un nombre entier de 0 à 20. Rien n’a été enregistré.'
+    : 'Veuillez réessayer plus tard.';
   return page(titre, `<p>${detail}</p><p><a href="/">Retour à l’accueil</a></p>`);
 }

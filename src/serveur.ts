@@ -64,10 +64,20 @@ function envoyerCommande({ maintenant, id, parametres }: Demande): Reponse {
   if (!fam) return { code: 404 };
   const lignes = lireCatalogue().map((produit) => ({
     produit: produit.id,
-    quantite: Number(parametres.get(produit.id) ?? 0),
+    quantite: quantiteValide(parametres.get(produit.id)),
   }));
-  enregistrerCommande(fam, jeudiDe(maintenant), lignes);
+  if (lignes.some((ligne) => ligne.quantite === undefined)) return { code: 400 };
+  enregistrerCommande(fam, jeudiDe(maintenant), lignes as { produit: string; quantite: number }[]);
   return { code: 303, vers: `/familles/${id}?enregistree` };
+}
+
+/** Une quantité est un entier de 0 à 20 ; un champ vide ou absent vaut 0. */
+function quantiteValide(saisie: string | null): number | undefined {
+  const texte = (saisie ?? '').trim();
+  if (texte === '') return 0;
+  if (!/^\d+$/.test(texte)) return undefined;
+  const quantite = Number(texte);
+  return quantite <= 20 ? quantite : undefined;
 }
 
 function envoyerPause({ maintenant, id }: Demande): Reponse {
