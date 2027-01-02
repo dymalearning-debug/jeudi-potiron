@@ -24,7 +24,7 @@ function jourCourt(jour: string): string {
 }
 
 function menu(): string {
-  return '<nav><a href="/">Accueil</a> <a href="/semaine">Tableau de la semaine</a> <a href="/emargement">Émargement</a></nav>';
+  return '<nav><a href="/">Accueil</a> <a href="/semaine">Tableau de la semaine</a> <a href="/emargement">Émargement</a> <a href="/aide">Aide</a></nav>';
 }
 
 function page(titre: string, contenu: string): string {
@@ -46,6 +46,16 @@ function page(titre: string, contenu: string): string {
 </body>
 </html>
 `;
+}
+
+export function pageAide(): string {
+  return page('Aide', `
+    <p>Le mardi après 20 h :</p>
+    <ol>
+      <li>Ouvrir Producteurs.</li>
+      <li>Vérifier les familles en pause.</li>
+      <li>Envoyer son texte à chacun.</li>
+    </ol>`);
 }
 
 type Accueil = { jeudi: string; cloture: string; ouverte: boolean; familles: Famille[]; enPause: number };
