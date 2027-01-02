@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { clotureDe, estEnPause, estOuverte, jeudiDe, lundiDe, maintenantAParis } from './calendrier.ts';
 import {
-  basculerPause, commandesDeLaSemaine, enregistrerCommande, lignesDe, nombreDeCommandes, totalSemaine,
+  basculerPause, commandesDeLaSemaine, commandesHorsPause, enregistrerCommande, lignesDe, nombreDeCommandes, totalSemaine,
 } from './commandes.ts';
 import { lireCatalogue, lireFamilles, lirePauses, nombreDeLectures, trouverFamille } from './depot.ts';
 import { pageAccueil, pageEmargement, pageErreur, pageFamille, pageSemaine } from './pages.ts';
@@ -101,7 +101,7 @@ function emargement({ maintenant }: Demande): Reponse {
       jeudi,
       familles: lireFamilles(),
       catalogue: lireCatalogue(),
-      commandes: commandesDeLaSemaine(jeudi),
+      commandes: commandesHorsPause(commandesDeLaSemaine(jeudi), jeudi),
     }),
   };
 }
