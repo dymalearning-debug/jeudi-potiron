@@ -4,7 +4,7 @@
 
 3. Participation : 1,00 € par commande distribuée, pour la salle et les cagettes.
 
-4. Clôture : passé mardi 20 h 00, ni commande, ni modification, ni pause pour le jeudi qui suit.
+4. Clôture : dès mardi 20 h 00, toute nouvelle commande, modification ou pause pour le jeudi qui suit est refusée et rien n'est enregistré.
 
 5. Quantités : un nombre entier, de 0 à 20 par produit.
 
