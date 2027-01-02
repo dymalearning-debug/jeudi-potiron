@@ -60,6 +60,23 @@ export function quantitesParProduit(commandes: Commande[], jeudi: string): Map<s
   return quantites;
 }
 
+/** Les quantités par producteur et produit, dans l'ordre du catalogue. */
+export function quantitesParProducteur(
+  jeudi: string, commandes = commandesDeLaSemaine(jeudi),
+): Map<string, Map<string, number>> {
+  const quantites = quantitesParProduit(commandes, jeudi);
+  const producteurs = new Map<string, Map<string, number>>();
+  for (const produit of lireCatalogue()) {
+    let produits = producteurs.get(produit.producteur);
+    if (!produits) {
+      produits = new Map<string, number>();
+      producteurs.set(produit.producteur, produits);
+    }
+    produits.set(produit.id, quantites.get(produit.id) ?? 0);
+  }
+  return producteurs;
+}
+
 export function enregistrerCommande(fam: Famille, jeudi: string, lignes: Ligne[]): void {
   const autres = lireCommandes().filter((c) => c.fam !== fam.id || c.jeudi !== jeudi);
   const gardees = lignes.filter((ligne) => ligne.quantite !== 0);
